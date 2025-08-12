@@ -19,12 +19,14 @@
                     <div class="recipe-card">
                         <h2 class="recipe-title">{{ recipe.title }}</h2>
                         <img class="recipe-image" src="{{ recipe.image_url }}" alt="{{ recipe.title }}">
-                        <p><strong>Ingredients:</strong> {{ recipe.ingredients }}</p>  <!-- ✅ Ingredients are shown -->
+                        <p><strong>Ingredients:</strong> {{ recipe.ingredients }}</p>
                         <p><strong>Dietary:</strong> {{ recipe.dietary }}</p>
 
-                        <!-- ✅ View Process button (Instructions will only be shown here) -->
+                        <!-- View Process button -->
                         <a href="{{ url_for('view_process', recipe_name=recipe.title | replace(' ', '_') | lower) }}" 
                            class="process-btn">👨‍🍳 View Process</a>
+
+                        <!-- Removed Nutrition Info Button -->
                     </div>
                 {% endfor %}
             </div>
